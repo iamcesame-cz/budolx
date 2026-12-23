@@ -99,7 +99,7 @@ def upgrade() -> None:
     op.create_table('tasks',
     sa.Column('id', sa.Integer(), autoincrement=True, nullable=False),
     sa.Column('type', sa.Enum('PRODUCT_RESEARCH', 'PRODUCT_EVALUATION', 'CONTENT_CREATION', 'CREATIVE_PRODUCTION', 'QUALITY_REVIEW', 'COMPLIANCE_REVIEW', 'PUBLICATION', 'MEMORY_OPERATION', 'SYSTEM', name='tasktype'), nullable=False),
-    sa.Column('status', sa.Enum('NEW', 'IN_PROGRESS', 'AWAITING_APPROVAL', 'APPROVED', 'COMPLETED', 'FAILED', 'BLOCKED', name='taskstatus'), nullable=False),
+    sa.Column('status', sa.Enum('NEW', 'IN_PROGRESS', 'AWAITING_APPROVAL', 'APPROVED', 'COMPLETED', 'FAILED', 'BLOCKED', 'CANCELLED', name='taskstatus'), nullable=False),
     sa.Column('input', sa.JSON(), nullable=False),
     sa.Column('output', sa.JSON(), nullable=True),
     sa.Column('dependencies', sa.JSON(), nullable=False),

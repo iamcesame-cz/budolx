@@ -93,6 +93,9 @@ class KnowledgeRepoCreate(BaseModel):
     topic: str
     content: str
     source_url: Optional[str] = None
+    source_identifier: Optional[str] = None
+    captured_at: Optional[str] = None
+    verification_status: str = "unverified"
     verified_by: Optional[str] = None
     expires_at: Optional[str] = None
     metadata: dict = {}
@@ -103,6 +106,9 @@ class KnowledgeRepoResponse(BaseModel):
     topic: str
     content: str
     source_url: Optional[str]
+    source_identifier: Optional[str]
+    captured_at: Optional[str]
+    verification_status: str
     verified_by: Optional[str]
     verified_at: Optional[str]
     expires_at: Optional[str]

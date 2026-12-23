@@ -7,25 +7,26 @@ from app.models.base import Base, TimestampMixin
 
 
 class TaskStatus(PyEnum):
-    NEW = "new"
-    IN_PROGRESS = "in_progress"
-    AWAITING_APPROVAL = "awaiting_approval"
-    APPROVED = "approved"
-    COMPLETED = "completed"
-    FAILED = "failed"
-    BLOCKED = "blocked"
+    NEW = "NEW"
+    IN_PROGRESS = "IN_PROGRESS"
+    AWAITING_APPROVAL = "AWAITING_APPROVAL"
+    APPROVED = "APPROVED"
+    COMPLETED = "COMPLETED"
+    FAILED = "FAILED"
+    BLOCKED = "BLOCKED"
+    CANCELLED = "CANCELLED"
 
 
 class TaskType(PyEnum):
-    PRODUCT_RESEARCH = "product_research"
-    PRODUCT_EVALUATION = "product_evaluation"
-    CONTENT_CREATION = "content_creation"
-    CREATIVE_PRODUCTION = "creative_production"
-    QUALITY_REVIEW = "quality_review"
-    COMPLIANCE_REVIEW = "compliance_review"
-    PUBLICATION = "publication"
-    MEMORY_OPERATION = "memory_operation"
-    SYSTEM = "system"
+    PRODUCT_RESEARCH = "PRODUCT_RESEARCH"
+    PRODUCT_EVALUATION = "PRODUCT_EVALUATION"
+    CONTENT_CREATION = "CONTENT_CREATION"
+    CREATIVE_PRODUCTION = "CREATIVE_PRODUCTION"
+    QUALITY_REVIEW = "QUALITY_REVIEW"
+    COMPLIANCE_REVIEW = "COMPLIANCE_REVIEW"
+    PUBLICATION = "PUBLICATION"
+    MEMORY_OPERATION = "MEMORY_OPERATION"
+    SYSTEM = "SYSTEM"
 
 
 class Task(Base, TimestampMixin):

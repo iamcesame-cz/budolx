@@ -58,10 +58,13 @@ class KnowledgeRepo(Base, TimestampMixin):
     topic: Mapped[str] = mapped_column(String(200), nullable=False)
     content: Mapped[str] = mapped_column(Text, nullable=False)
     source_url: Mapped[Optional[str]] = mapped_column(String(2000), nullable=True)
+    source_identifier: Mapped[Optional[str]] = mapped_column(String(500), nullable=True)
+    captured_at: Mapped[Optional[datetime]] = mapped_column(DateTime, nullable=True)
+    verification_status: Mapped[str] = mapped_column(String(20), default="unverified", nullable=False)
     verified_by: Mapped[Optional[str]] = mapped_column(String(200), nullable=True)
     verified_at: Mapped[Optional[datetime]] = mapped_column(DateTime, nullable=True)
     expires_at: Mapped[Optional[datetime]] = mapped_column(DateTime, nullable=True)
     metadata: Mapped[dict] = mapped_column(JSON, default=dict, nullable=False)
 
     def __repr__(self) -> str:
-        return f"<KnowledgeRepo(id={self.id}, topic={self.topic})>"
+        return f"<KnowledgeRepo(id={self.id}, topic={self.topic}, status={self.verification_status})>"
