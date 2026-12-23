@@ -630,5 +630,141 @@ class TestMemoryAccessControl:
         assert service.verify_knowledge(1, "owner").success is True
 
 
+class TestMemoryAPI:
+    """API boundary tests: MemoryService controls enforced at REST layer."""
+
+    def test_api_core_owner_only_write(self, api_client):
+        """API blocks non-Owner Core writes via service layer."""
+        client = api_client
+
+        # Owner can write (via header)
+        resp = client.post("/api/v1/memory/core", json={"key": "api_test", "value": "ok", "metadata": {}}, headers={"X-Actor": "owner"})
+        assert resp.status_code == 201, resp.text
+        assert resp.json()["key"] == "api_test"
+
+        # Non-owner denied
+        resp = client.post("/api/v1/memory/core", json={"key": "api_test2", "value": "nope", "metadata": {}}, headers={"X-Actor": "agent-1"})
+        assert resp.status_code == 403
+        assert "Owner" in resp.json()["detail"]
+
+    def test_api_operational_agent_scoped(self, api_client):
+        """API enforces agent-scoped operational memory via service."""
+        client = api_client
+
+        # agent-a writes
+        resp = client.post("/api/v1/memory/operational", json={"agent_id": "agent-a", "key": "secret", "value": "a-data", "metadata": {}})
+        assert resp.status_code == 201
+
+        # agent-b writes
+        resp = client.post("/api/v1/memory/operational", json={"agent_id": "agent-b", "key": "secret", "value": "b-data", "metadata": {}})
+        assert resp.status_code == 201
+
+        # List for agent-a
+        resp = client.get("/api/v1/memory/operational?agent_id=agent-a")
+        assert resp.status_code == 200
+        assert len(resp.json()) == 1
+        assert resp.json()[0]["value"] == "a-data"
+
+        # List for agent-b
+        resp = client.get("/api/v1/memory/operational?agent_id=agent-b")
+        assert resp.status_code == 200
+        assert len(resp.json()) == 1
+        assert resp.json()[0]["value"] == "b-data"
+
+    def test_api_learning_verify_owner_only(self, api_client):
+        """API blocks non-Owner Learning verification."""
+        client = api_client
+
+        # Any actor can write learning
+        resp = client.post("/api/v1/memory/learning", json={"experiment_id": "exp1", "input": "i", "output": "o", "lesson": "lesson", "metadata": {}}, headers={"X-Actor": "researcher"})
+        assert resp.status_code == 201
+        learning_id = resp.json()["id"]
+
+        # Non-owner verify denied
+        resp = client.post(f"/api/v1/memory/learning/{learning_id}/verify", json={"verifier": "researcher"})
+        assert resp.status_code == 403
+
+        # Owner verify succeeds
+        resp = client.post(f"/api/v1/memory/learning/{learning_id}/verify", json={"verifier": "owner"})
+        assert resp.status_code == 200
+        assert resp.json()["verified"] is True
+
+    def test_api_knowledge_write_owner_only(self, api_client):
+        """API enforces Owner-only Knowledge Repo writes."""
+        client = api_client
+
+        # Owner writes
+        resp = client.post("/api/v1/memory/knowledge", json={"topic": "test", "content": "content", "source_url": "https://src.com"}, headers={"X-Actor": "owner"})
+        assert resp.status_code == 201
+
+        # Non-owner denied
+        resp = client.post("/api/v1/memory/knowledge", json={"topic": "test2", "content": "content", "source_url": "https://src.com"}, headers={"X-Actor": "agent-1"})
+        assert resp.status_code == 403
+
+    def test_api_knowledge_provenance_endpoint(self, api_client):
+        """API exposes full provenance record for Knowledge Repo entries."""
+        client = api_client
+
+        # Owner creates entry
+        resp = client.post("/api/v1/memory/knowledge", json={
+            "topic": "provenance_test",
+            "content": "content",
+            "source_url": "https://example.com/doc",
+            "source_identifier": "DOC-123"
+        }, headers={"X-Actor": "owner"})
+        assert resp.status_code == 201
+        knowledge_id = resp.json()["id"]
+
+        # Get provenance
+        resp = client.get(f"/api/v1/memory/knowledge/{knowledge_id}/provenance")
+        assert resp.status_code == 200
+        prov = resp.json()
+        assert prov["source_url"] == "https://example.com/doc"
+        assert prov["source_identifier"] == "DOC-123"
+        assert prov["verification_status"] == "unverified"
+
+        # Verify and re-check
+        resp = client.post(f"/api/v1/memory/knowledge/{knowledge_id}/verify", json={"verifier": "owner"})
+        assert resp.status_code == 200
+
+        resp = client.get(f"/api/v1/memory/knowledge/{knowledge_id}/provenance")
+        assert resp.status_code == 200
+        prov = resp.json()
+        assert prov["verification_status"] == "verified"
+        assert prov["verified_by"] == "owner"
+        assert prov["verified_at"] is not None
+
+    def test_api_knowledge_revalidate(self, api_client):
+        """API revalidation updates status and expires_at."""
+        from datetime import datetime, timedelta
+        client = api_client
+
+        resp = client.post("/api/v1/memory/knowledge", json={
+            "topic": "reval_test", "content": "c", "source_url": "https://src.com"
+        }, headers={"X-Actor": "owner"})
+        assert resp.status_code == 201
+        knowledge_id = resp.json()["id"]
+
+        new_expires = (datetime.utcnow() + timedelta(days=60)).isoformat()
+        resp = client.post(f"/api/v1/memory/knowledge/{knowledge_id}/revalidate", json={"actor": "owner", "new_expires_at": new_expires})
+        assert resp.status_code == 200
+        assert resp.json()["verification_status"] == "revalidated"
+        assert resp.json()["expires_at"] is not None
+
+        # Non-owner revalidate denied
+        resp = client.post(f"/api/v1/memory/knowledge/{knowledge_id}/revalidate", json={"actor": "agent-1", "new_expires_at": new_expires})
+        assert resp.status_code == 403
+
+    def test_api_redaction_at_boundary(self, api_client):
+        """API layer applies redaction via MemoryService."""
+        client = api_client
+
+        secret = "Key: sk-or-v1-abcdefghijklmnopqrstuvwxyz1234567890abcdef1234567890abcdefghijklmnopqrstuvwxyz1234567890abcdef"
+        resp = client.post("/api/v1/memory/core", json={"key": "secret_config", "value": secret, "metadata": {}}, headers={"X-Actor": "owner"})
+        assert resp.status_code == 201
+        assert "REDACTED" in resp.json()["value"]
+        assert "abcdefghijklmnopqrstuvwxyz" not in resp.json()["value"]
+
+
 if __name__ == "__main__":
     pytest.main([__file__, "-v"])

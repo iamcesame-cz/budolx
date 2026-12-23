@@ -4,7 +4,7 @@ from app.core.database import init_db
 from app.api import tasks, products, approvals, memory, audit
 
 
-def create_app() -> FastAPI:
+def create_app(skip_init: bool = False) -> FastAPI:
     settings = get_settings()
     app = FastAPI(
         title="BUDOLX API",
@@ -13,7 +13,8 @@ def create_app() -> FastAPI:
         debug=settings.app_debug,
     )
 
-    init_db()
+    if not skip_init:
+        init_db()
 
     app.include_router(tasks.router, prefix="/api/v1/tasks", tags=["tasks"])
     app.include_router(products.router, prefix="/api/v1/products", tags=["products"])

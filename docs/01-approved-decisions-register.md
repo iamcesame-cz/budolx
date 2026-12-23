@@ -1,0 +1,98 @@
+# BUDOLX — Approved Decisions Register
+
+Version: 0.1 (Phase 1 draft) | Date: 2026-12-21
+Source: Master Handoff Document v1.0 + Owner answers (2026-12-21).
+Status key: **APPROVED** = owner-approved decision (do not casually change) · **CONFIRMED** = verified fact · **PREFERENCE** = strategic preference, not final · **PROPOSAL** = working target, not mandatory.
+
+## A. Brand & Identity
+
+| # | Decision | Status | Source |
+|---|----------|--------|--------|
+| A1 | Brand name: BUDOLX; tagline "Smart Finds. Better Choices." | APPROVED | Handoff §3.3 |
+| A2 | Brand palette: Midnight Navy, Champagne Gold, Warm Ivory, Burnt Orange | APPROVED | Handoff §4.3 |
+| A3 | Typography: Manrope + Inter | APPROVED | Handoff §4.3 |
+| A4 | Domain preference: budolx.com (primary), budolx.ph, budolx.co (secondary) | PREFERENCE — not purchased, no legal clearance | Handoff §3.3 |
+
+## B. Audience & Content
+
+| # | Decision | Status | Source |
+|---|----------|--------|--------|
+| B1 | Two tracks under one brand: BUDOLX Global (English only) and BUDOLX PH (Taglish only); no language mixing within one post | APPROVED | Handoff §4.1–4.2 |
+| B2 | Fully faceless: no human-like AI presenter, no virtual spokesperson, no AI influencer, no owner face required | APPROVED | Handoff §4.4 |
+| B3 | Content quality bar: premium, professional commercial/cinematic | APPROVED | Handoff §4.4 |
+| B4 | Fabrication prohibition: never fabricate demos, personal-use experiences, reviews, testimonials, specs, performance claims, comparisons, certifications; AI visuals must not misrepresent real products | APPROVED (hard constraint) | Handoff §4.4 |
+| B5 | Initial format: vertical 9:16, 20–45 s test length, separate Global/PH versions, AI voiceover, checked subtitles, licensed/authorized/generated visuals only | APPROVED as working test direction | Handoff §4.5 |
+| B6 | Hybrid cinematic + engaging style is proposed, to be tested/finalized in creative strategy phase | PROPOSAL | Handoff §4.5 |
+
+## C. Distribution & Volume
+
+| # | Decision | Status | Source |
+|---|----------|--------|--------|
+| C1 | Gradual rollout: TikTok first, expand only when workflow is stable | APPROVED | Handoff §4.6 |
+| C2 | Pinterest = separate international, English, evergreen channel (NOT a Taglish PH channel) | APPROVED | Handoff §4.6 |
+| C3 | Production target: 1 package/day, 4 platform adaptations, ~28 posts/week | PROPOSAL only — must first prove quality/compliance/consistency | Handoff §4.7 |
+| C4 | Which track (Global or PH) publishes TikTok first | UNRESOLVED — see Open Questions register | Handoff §4.6 |
+
+## D. Product Research & Validation
+
+| # | Decision | Status | Source |
+|---|----------|--------|--------|
+| D1 | Structured product evaluation (demand, relevance, usefulness, quality, seller credibility, price, commission, conversion, competition, refund risk, content potential, info reliability) | APPROVED | Handoff §5 |
+| D2 | 30-day maximum initial validation window; NO automatic retirement; evidence-based classification Continue / Retest / Pause / Retire; classification reason must be recorded; serious quality/policy/trust issues allow earlier pause/retire | APPROVED | Handoff §5.1 |
+
+## E. AI Workforce & Architecture
+
+| # | Decision | Status | Source |
+|---|----------|--------|--------|
+| E1 | BUDOLX operates via a coordinated AI workforce, not disconnected chatbots | APPROVED | Handoff §6 |
+| E2 | 15 agent responsibility areas listed as WORKING SCOPE — not a finalized implementation list; overlaps/missing responsibilities to be resolved in Phase 6 | RESOLVED in Phase 6: nine logical agent roles (doc 11) | Handoff §6 → doc 11 |
+| E5a | **Nine-agent architecture is the baseline AI workforce design** (Orchestrator, Product Intelligence, Product Portfolio Manager, Content Strategy & Scriptwriting, Creative Production, Quality & Risk, Compliance Review, Audience & Growth Intelligence, Memory & Knowledge Steward) — with 3 safeguards: (1) nine logical roles sharing one model infrastructure, not nine independent AI instances; (2) architecture evolves only via documented & approved changes; (3) Orchestrator cannot override Owner authority, and Quality & Risk + Compliance Review each retain independent review/block powers. Approval authorizes NO coding, installs, spending, or deployment. | APPROVED (Owner, 2026-12-22) | doc 11 |
+| E3 | Every agent needs defined responsibilities, permissions, I/O formats, approved tools, escalation rules, memory boundaries, logging, performance evaluation, human handover procedures | APPROVED | Handoff §6 |
+| E4 | Hybrid AI Brain: deterministic software controls permissions/approvals/financial calculations/workflow state/data validation/security/critical business rules; AI reasoning supports research/strategy/writing/creative/interpretation/recommendations | APPROVED direction | Handoff §7 |
+| E5 | Candidate tech (Python, LangGraph, FastAPI, Pydantic, LiteLLM, OpenAI/Anthropic/Gemini) are candidates only — nothing selected or installed until Phases 4–9 complete | UNSELECTED | Handoff §7 |
+
+## F. Memory & Knowledge
+
+| # | Decision | Status | Source |
+|---|----------|--------|--------|
+| F1 | Four-layer memory: Core / Operational / Learning / Knowledge Repository | APPROVED | Handoff §8 |
+| F2 | 13 memory requirements (agent working memories, controlled shared access, verified ingestion, source attribution, verification dates, expiration/revalidation, evidence-based learning, experiment tracking, bounded self-improvement, poisoning protection, version history, auditability, traceability) | APPROVED | Handoff §8 |
+| F3 | An AI guess must never silently become an approved business fact; credentials/secrets never in ordinary agent memory | APPROVED (hard constraint) | Handoff §8 |
+| F4 | Claude Mem is a development-memory candidate ONLY — not BUDOLX production memory unless the Phase 3/7 audit proves it | APPROVED position | Handoff §13.2 |
+| F5 | **M3 closeout (2026-12-23):** Knowledge Repository provenance stores `source_url`, `source_identifier`, `captured_at`, `verification_status` (unverified→verified→revalidated), `verified_by`, `verified_at`, `expires_at`. Migration `a1f2c3d4e5b6` adds three new columns. Test suite: 167/167 passing (M1: 17, M2: 102, M3: 48 incl. 7 provenance tests). Commit `daf8f71`. | CONFIRMED (M3 complete) | Owner conditional approval 2026-12-23 |
+| F6 | **M3 known limitations:** (a) `app/api/memory.py` endpoints are direct CRUD and do NOT route through `MemoryService` — provenance fields exist on the API schema but service-level guards (owner-only write, audit logging) apply only via the service, not the REST layer; (b) `datetime.utcnow()` deprecation warnings are present throughout — cosmetic, no functional impact; (c) `git remote` is unconfigured (O2 deferred — a push is Tier-4). | CONFIRMED (known limitations recorded) | M3 closeout 2026-12-23 |
+
+## G. Business Continuity
+
+| # | Decision | Status | Source |
+|---|----------|--------|--------|
+| G1 | 10 permanent Business Continuity & Operational Resilience requirements (central manager, critical-function classification, documented procedures, approved alternatives, secure manual operations kit, priority-based recovery, verified recovery order, scheduled exercises, Owner Command Center monitoring, documented results + improvement) | APPROVED | Handoff §9 |
+| G2 | No single AI provider, automation platform, or distribution channel may be able to completely stop the business | APPROVED (hard constraint) | Handoff §9 |
+
+## H. Ownership, Approvals & Security
+
+| # | Decision | Status | Source |
+|---|----------|--------|--------|
+| H1 | Owner is final authority; agent recommendation ≠ Owner approval | APPROVED | Handoff §10 |
+| H2 | 7-tier approval separation (read-only / low-risk internal / reversible ops / external / financial / high-risk / critical system changes), with approval records, audit logs, timestamps, rejection/cancel paths | APPROVED direction | Handoff §10 |
+| H3 | Security designed from the start; external content = untrusted data, never instructions; installed plugins ≠ safe | APPROVED | Handoff §11 |
+| H4 | 12 working rules: no coding, no implementation prompts yet, no installs, no config changes, no file deletion/overwrite, no account creation, no spending, free/OSS first, verify capabilities, label confirmed/approved/proposed/assumed/open, no unverified "done" claims, one phase at a time, no questionnaires, preserve existing projects | APPROVED (in force now) | Handoff §2 |
+
+## I. Constraints & Environment
+
+| # | Decision | Status | Source |
+|---|----------|--------|--------|
+| I1 | Zero starting capital: free tools/tiers first; paid services only with clear business justification + explicit approval | APPROVED | Handoff §3.2 |
+| I2 | BUDOLX has its own architecture, instructions, and repository — never merged with AI Developer Agent V1 or any other project | APPROVED | Handoff §12 |
+| I3 | THE MODERN INDEX (money-affiliate brand) is fully separate from BUDOLX; Owner decided 2026-12-21 to stick with BUDOLX — TMI set aside, no shared identity/content/operations | APPROVED (Owner answer, 2026-12-21) | Owner confirmation |
+| I4 | Development PC: Intel i5-8265U, 8 GB RAM, Intel UHD 620, ~13 GB free on C: | CONFIRMED (verified 2026-12-21) | Owner-provided output |
+| I5 | Implication of I4: local LLM inference is not practically viable (8 GB RAM, no discrete GPU, tight disk). Phase 4 must assume **cloud free-tier-first** model access; local models only for tiny/quantized edge cases; heavy video rendering not possible on this machine. | CONFIRMED inference from I4 | Analysis 2026-12-21 |
+
+## J. Documentation
+
+| # | Decision | Status | Source |
+|---|----------|--------|--------|
+| J1 | 20-document master set (Master Blueprint through Change & Decision Log) to be maintained, organized, versioned, consistent | APPROVED | Handoff §16 |
+| J2 | Phase 10 Master Blueprint (doc 15) — consolidated Phases 1–9 into implementation-ready reference, with pre-implementation checklist and Phase 12 start-gates | APPROVED (Owner, 2026-12-22) | doc 15 |
+| J3 | Phase 11 Implementation Roadmap (doc 16) — milestones M0–M8, gate refinement: 6 primary M1 blockers vs deferred decisions (O1/O3/O4/O5 tracked, not blocking) | APPROVED (Owner, 2026-12-22) | doc 16 |
+| J4 | O2 — BUDOLX repository location: `F:\Projects\BUDOLX\`, a separate project directory outside AI Developer Agent V1's tree; git remote location TBD (a push is a Tier-4 external action) | APPROVED (Owner, 2026-12-22) | doc 02 R5 |
