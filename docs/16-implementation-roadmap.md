@@ -15,7 +15,7 @@ Basis: Master Blueprint (doc 15, approved 2026-12-22). This document defines the
 | M0 | Pre-implementation gates | All checklist items resolved | — |
 | M1 | Repo scaffold + data layer | Python 3.12 pinned, FastAPI skeleton, SQLite schema from blueprint §5.1, Alembic, pytest baseline | M0 |
 | M2 | Deterministic core | Task state machine, 7-tier approval engine, audit trail, redaction module — **no AI yet** | M1 | ✅ COMPLETE 2026-12-23 (Owner formally closed; 119/119 at closeout) |
-| M3 | Memory system | 4-layer memory with access control, verification, attribution, poisoning protection (doc 12) | M2 | ✅ COMPLETE 2026-12-23 (167/167; Knowledge Repo provenance fields + migration `a1f2c3d4e5b6`; commit `daf8f71`) |
+| M3 | Memory system | 4-layer memory with access control, verification, attribution, poisoning protection (doc 12) | M2 | ✅ COMPLETE 2026-12-23 (M3: 167/167, commit `daf8f71`; M3.1 API hardening: 174/174, commit `4f7e3cc`; M3.2 docs reconciled) |
 | M4 | AI workforce | 9 logical agent roles (doc 11) on shared model infra; provider-agnostic router; JSON handoffs; permissions | M3 |
 | M5 | Content pipeline | Product research → evaluation → script → creative (cloud tool hooks) → dual quality gates (Quality & Risk + Compliance) | M4 |
 | M6 | Owner Command Center | React + TS + Vite PWA: approvals, escalations, dashboards, audit view | M2 (starts after M2; can run in parallel with M4–M5) |
