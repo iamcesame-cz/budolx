@@ -16,7 +16,7 @@ Basis: Master Blueprint (doc 15, approved 2026-12-22). This document defines the
 | M1 | Repo scaffold + data layer | Python 3.12 pinned, FastAPI skeleton, SQLite schema from blueprint §5.1, Alembic, pytest baseline | M0 |
 | M2 | Deterministic core | Task state machine, 7-tier approval engine, audit trail, redaction module — **no AI yet** | M1 | ✅ COMPLETE 2026-12-23 (Owner formally closed; 119/119 at closeout) |
 | M3 | Memory system | 4-layer memory with access control, verification, attribution, poisoning protection (doc 12) | M2 | ✅ COMPLETE 2026-12-23 (M3: 167/167, commit `daf8f71`; M3.1 API hardening: 174/174, commit `4f7e3cc`; M3.2 docs reconciled) |
-| M4 | AI workforce | 9 logical agent roles (doc 11) on shared model infra; provider-agnostic router; JSON handoffs; permissions | M3 |
+| M4 | AI workforce | 9 logical agent roles (doc 11) on shared model infra; provider-agnostic router; JSON handoffs; permissions | M3 | ⏳ AUTHORIZED 2026-12-25 (Owner; mock providers by default, live calls gated) — in progress |
 | M5 | Content pipeline | Product research → evaluation → script → creative (cloud tool hooks) → dual quality gates (Quality & Risk + Compliance) | M4 |
 | M6 | Owner Command Center | React + TS + Vite PWA: approvals, escalations, dashboards, audit view | M2 (starts after M2; can run in parallel with M4–M5) |
 | M7 | Security & quality hardening | 80%+ coverage, RBAC/injection/redaction tests, continuity drills, audit-trail integrity checks | M5, M6 |
@@ -111,7 +111,7 @@ Gate refinement (Owner review, 2026-12-22): **hard blockers** must close before 
 
 ## 6. M4 — AI Workforce (9 Roles)
 
-> **Not authorized.** M3 approval (2026-12-23) explicitly does not authorize M4 implementation or AI-agent activation; M4 requires a separate Owner review and authorization.
+> **Authorized 2026-12-25.** M4 implementation is now Owner-authorized (M4 architecture review closed as substantially acceptable — doc 17 v0.3, register E8). Implementation proceeds in controlled stages with **mock providers by default** per doc 17 §4/§8; live model calls remain gated on the provider-credential work in §2. The nine role specs must match doc 11 exactly (no drift); Safeguard 4 (model selection ≠ authorization) and the execution boundary are binding requirements.
 
 **Scope:** 9 logical agent roles as configured definitions (system prompt, permissions, tools, I/O schemas) on shared model infrastructure (doc 11 — must be Owner-approved first, see M0); provider-agnostic model router (LiteLLM pattern, blueprint §2.1); structured JSON handoffs with unknown-type rejection; per-agent logging.
 
