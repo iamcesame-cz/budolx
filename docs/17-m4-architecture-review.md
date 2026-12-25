@@ -32,6 +32,8 @@ Orchestrator · Product Intelligence · Product Portfolio Manager · Content Str
 - Code-level test: Orchestrator has **no** Owner-access path; every escalation route lands in the Command Center queue.
 - Handoff protocol: valid JSON moves between roles; malformed/unknown handoffs rejected and logged.
 - All model calls go through the router; router fails over per config; zero hardcoded provider credentials in code.
+- **Identity boundary:** M3.1's `X-Actor` header is a **development-stage placeholder, not proof of identity** — HTTP headers are client-forgeable. It is acceptable only while the app has no external surface (no public deployment; Tier-4 not reached). M4 role permission specs must derive from **authenticated identity and trusted server-side authorization** (Owner auth lands in M6, blueprint §2.1/Q3 Phase 9: secure hashing, sessions, RBAC); until then, M4 code must treat actor claims as untrusted input unless validated against the authenticated session.
+- **Testing policy:** ordinary M4 unit and integration tests run against a **mock provider** — no live model calls, no provider keys required. Live-provider tests are a separate, explicitly-gated step that requires the doc 07 key-rotation gate closed.
 - Testing gate: handoff protocol tests, permission boundary tests, router unit tests green; 80% coverage.
 
 ## 5. What blocks authorization (Owner decisions, not code)
