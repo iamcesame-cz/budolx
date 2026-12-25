@@ -11,7 +11,7 @@ Status key: **OWNER DECISION NEEDED** = blocks a later phase · **RESEARCH** = a
 | R2 | Hardware specs of the development PC? | i5-8265U / 8 GB RAM / Intel UHD 620 / ~13 GB free on C: → local LLMs not viable; cloud free-tier-first. |
 | R3 | O6 — approve Phase 1 deliverables? | **Approved by Owner, 2026-12-21.** Phase 1 complete; Phase 2 started. |
 | R4 | Phase 5 business architecture approval? | **Approved by Owner, 2026-12-21.** Phase 5 complete; Phase 6 (AI Workforce Architecture) started. |
-| R5 | O2 — Where does BUDOLX live? | **Owner decision 2026-12-22: `F:\Projects\BUDOLX\`** — a separate project directory, outside AI Developer Agent V1's tree. Git remote location is TBD (a push, when wanted, is a Tier-4 external action). Docs migration executed 2026-12-22: all 16 planning docs now at `F:\Projects\BUDOLX\docs\`; the V1 placeholder folder was removed by the move. |
+| R5 | O2 — Where does BUDOLX live? | **Owner decision 2026-12-22: `F:\Projects\BUDOLX\`** — a separate project directory, outside AI Developer Agent V1's tree (docs migration executed 2026-12-22; the V1 placeholder folder was removed). **Relocated 2026-12-25 to `F:\Development\BUDOLX\` as canonical** (C: space pressure; old copy deleted after subset verification). **Remote backup live:** private `github.com/iamcesame-cz/budolx` on `master`. |
 | R6 | D2 — final agent count/boundaries | **Resolved in Phase 6; APPROVED by Owner 2026-12-22:** nine logical agent roles, doc 11 (with 3 safeguards). M0 nine-agent gate closed. |
 | R7 | D3 — Claude Mem role in production memory | **Resolved in Phases 3/7:** dev-memory candidate ONLY; avoid for BUDOLX production memory (doc 01 F4, doc 07 recommendation). |
 | R8 | D4 — technical stack | **Resolved in Phase 9 (approved 2026-12-22):** Python 3.12, FastAPI + Pydantic, LangGraph, SQLite→PostgreSQL, React + TS + Vite PWA, provider-agnostic model routing. |
@@ -23,7 +23,7 @@ Status key: **OWNER DECISION NEEDED** = blocks a later phase · **RESEARCH** = a
 | # | Question | Why it matters | Needed by |
 |---|----------|----------------|-----------|
 | O1 | Which track (Global or PH) publishes TikTok first? | Shapes first production workflow, affiliate program selection, and first 30-day validation batch | Phase 5 (Business & Operational Architecture) |
-| ~~O2~~ | ~~Where does BUDOLX live?~~ — **RESOLVED 2026-12-22 (R5): local location = `F:\Projects\BUDOLX\` (separate from V1). Git remote TBD; migration pending.** | — | — |
+| ~~O2~~ | ~~Where does BUDOLX live?~~ — **RESOLVED 2026-12-22 (R5): local location = `F:\Projects\BUDOLX\`** (later relocated to `F:\Development\BUDOLX\` canonical on 2026-12-25, old copy deleted). Remote backup live on `github.com/iamcesame-cz/budolx`. | — | — |
 | O3 | Confirm/revise the ~28 posts/week volume target, or set a lower launch target | Prevents quality/compliance pressure (C3 is a proposal only) | Phase 5 |
 | O4 | Confirm domain strategy: proceed to availability/trademark checks for budolx.com/.ph/.co, or defer entirely | Zero-capital rule: checks are free, purchases are not | Phase 5–9 |
 | O5 | Confirm Owner name to replace the "Project Owner" placeholder | Decision log + approval records need a real identity | Any time; trivial |

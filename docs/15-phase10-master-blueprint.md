@@ -341,11 +341,11 @@ Gate refinement (Owner review, 2026-12-22): items marked **(blocking)** must clo
 
 - [x] Owner approves this Master Blueprint (2026-12-22)
 - [x] **(blocking)** Owner formally approves doc 11 (9-agent architecture) — ✅ APPROVED 2026-12-22 with 3 safeguards; authorizes no coding/installs/spending/deployment
-- [ ] **(blocking)** This roadmap (doc 16) approved
-- [x] **(blocking)** Final BUDOLX repository location decided (O2): `F:\Projects\BUDOLX\` (2026-12-22) — separate from V1 (R12). Git remote TBD. `.gitignore` will protect `.env`, secrets, local DBs; `.env.example` holds placeholders
-- [ ] **(blocking)** Rotate the two keys redacted in doc 07 (OpenRouter + proxy) — Owner action; verify old values no longer work and are absent from logs/history
-- [ ] **(blocking)** Approved and verified Python 3.12 environment (existing 3.15.2 stays intact; install is a separate approval)
-- [ ] **(blocking)** `git init` at the approved repo location + `.env` created (no secrets in git) — blocked on O2
+- [x] **(blocking)** This roadmap (doc 16) approved — APPROVED by Owner 2026-12-22
+- [x] **(blocking)** Final BUDOLX repository location decided (O2): `F:\Projects\BUDOLX\` decided 2026-12-22, **relocated to `F:\Development\BUDOLX\` as canonical 2026-12-25** — separate from V1 (R12). Remote backup live: private `github.com/iamcesame-cz/budolx` on `master`. `.gitignore` protects `.env`, secrets, local DBs; `.env.example` holds placeholders
+- [ ] **(blocking)** Rotate the two keys redacted in doc 07 (OpenRouter + proxy) — Owner action; verify old values no longer work and are absent from logs/history. *Status (2026-12-25): local cleanup done for the Claude-Mem credential (doc 07); provider-side revocation unverified (open). BUDOLX router credentials not provisioned (separate, not needed for mock-based M4 testing).*
+- [x] **(blocking)** Approved and verified Python 3.12 environment — DONE 2026-12-25: `F:/Development/BUDOLX/.venv`, deps installed, 174/174 tests green, Alembic head verified. Existing 3.15.2 installation left intact.
+- [x] **(blocking)** `git init` at the approved repo location + repo committed/pushed (no secrets in git) — DONE 2026-12-25 at `F:/Development/BUDOLX`; remote `origin` = private `iamcesame-cz/budolx`; `.gitignore` guards `.env`/secrets/local DBs.
 - [x] **(conditional)** Phase 4b decision (media tools / affiliate networks / PH legal disclosure) — ✅ SCOPE DEFINED 2026-12-22; research complete in doc 08b. Findings: no free AI video generator allows commercial use; Google Cloud TTS + Azure TTS are only free commercial-safe voice with Filipino (payment card needed); Lazada PH + TikTok Shop PH + SHOPLINE are PH shortlist; PH affiliate disclosure derives from DTI "material connection" (contradicted by secondary sources — needs lawyer); BIR Form 1901 + DTI name registration + LGU permit required once revenue starts; DPA applies if analytics capture IP/cookies.
 - [ ] **(deferred)** O1: which track publishes on TikTok first
 - [ ] **(deferred)** O3: launch volume target (REQ-23 stays PROPOSAL; provisional planning assumption only)
