@@ -7,7 +7,7 @@ Status: **REVIEW ONLY — no implementation authorized.** This brief prepares th
 
 ## 1. Why this review now
 
-M3.1 (API hardening) and M3.2 (documentation reconciliation) are closed: 174/174 tests passing, all 16 docs version-controlled in the canonical repo (`C:/Projects/BUDOLX`, commit `4f7e3cc` + `263edc0`). The M3 closeout known-limitation F6(a) — REST memory endpoints bypassing `MemoryService` — is resolved. The deterministic core (M2) and memory system (M3) that M4's agents depend on are stable. M4 is the next milestone and the first one that introduces AI reasoning; it is deliberately gated so the Owner reviews the 9 role definitions before any agent is built.
+M3.1 (API hardening) and M3.2 (documentation reconciliation) are closed: 174/174 tests passing, all 16 docs version-controlled in the canonical repo (`F:/Development/BUDOLX`, commit `4f7e3cc` + `263edc0`). The M3 closeout known-limitation F6(a) — REST memory endpoints bypassing `MemoryService` — is resolved. The deterministic core (M2) and memory system (M3) that M4's agents depend on are stable. M4 is the next milestone and the first one that introduces AI reasoning; it is deliberately gated so the Owner reviews the 9 role definitions before any agent is built.
 
 ## 2. What M4 is (scope, from doc 16 §6)
 
