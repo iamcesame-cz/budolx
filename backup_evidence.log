@@ -1,0 +1,36 @@
+M8.3 Backup & Restore Verification Evidence Log
+Date: 2026-12-26
+Owner: Sam
+
+1. Live DB Pre-Drill State:
+   - Path: budolx.db
+   - Checksum: 22db669faa82f7fe9d35ce59803b3160af5bc1236aa400ed1c3306346d06ca60
+   - Size: 84.0 KB
+   - Tables: 14
+   - Rows (total): 3
+
+2. Drill Execution:
+   - Snapshot name: m8_drill
+   - Snapshot file: backup_storage/m8_drill_20261226T054507.db
+   - Snapshot checksum: 22db669faa82f7fe9d35ce59803b3160af5bc1236aa400ed1c3306346d06ca60
+   - Snapshot size: 84.0 KB
+   - Drill command: run_backup_restore_drill(isolated_target='restore_test/m8_3_restored.db')
+   - Drill success: True
+   - Drill message: isolated backup-restore drill successful: m8_drill -> restore_test/m8_3_restored.db
+
+3. Live DB Post-Drill State:
+   - Path: budolx.db
+   - Checksum: 22db669faa82f7fe9d35ce59803b3160af5bc1236aa400ed1c3306346d06ca60
+   - Size: 84.0 KB
+   - Tables: 14
+   - Rows (total): 3
+
+4. Restored Copy Verification:
+   - Path: restore_test/m8_3_restored.db
+   - Checksum: 22db669faa82f7fe9d35ce59803b3160af5bc1236aa400ed1c3306346d06ca60
+   - Size: 84.0 KB
+   - Integrity: ok
+   - Tables: 14
+   - Rows: 3
+
+5. Evidence Log: All evidence verified, live DB untouched, restored copy integrity verified.
