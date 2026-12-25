@@ -134,6 +134,16 @@ Static inspection of installed plugin code, runtime data, settings files, and ob
 
 ---
 
+## Reconciliation addendum (2026-12-25, per doc 17 Owner review)
+
+The closeout recorded in §1 above was described as "rotation CLOSED — M0 security gate closed." This addendum clarifies the **evidence boundary** so later documents do not overstate it:
+
+- **What the recorded closeout actually supports (local):** the OpenRouter key was rotated and the old proxy key emptied **in `settings.json`**, and the Claude-Mem worker was restarted healthy. This is *local configuration cleanup*.
+- **What it does NOT prove:** that the **issuing service (OpenRouter) revoked** the old keys. Provider-side revocation was not independently verified. "Removed from local config" ≠ "revoked at the provider."
+- **Project separation:** this credential belongs to **Claude-Mem** (`~/.claude-mem` / `E:\claude-mem`), *not* to BUDOLX's model router. BUDOLX requires its **own** provider selection, credential provisioning, and Owner approval. The Claude-Mem key is not, by itself, a BUDOLX router credential.
+
+**Net status:** M0/Claude-Mem local credential gate = closed on local evidence; provider-side revocation = unverified (open). BUDOLX's own credential provisioning = separate and not started. This reconciliation does not block mock-based M4 testing; it only gates live BUDOLX model calls.
+
 ## Report summary (top 5 findings, severity-ranked)
 
 1. **Remote transmission unresolved** (CRITICAL): `enqueueRemote` + `drain` callback unidentified — remote data send cannot be confirmed or ruled out. Priority: resolve before any further trust in the tool for BUDOLX.
