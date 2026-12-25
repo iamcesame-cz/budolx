@@ -71,9 +71,9 @@ Agent/Model Request (untrusted model output)
 
 Three refinements that pin down where enforcement actually happens:
 
-1. **Permissions are enforced outside the prompts.** Role definitions may *describe* permissions, but the deterministic authorization layer is what *enforces* them. A system prompt can grant or protect no permission; prompts are data, not authority.
-2. **Independent review has enforceable blocking semantics.** Quality & Risk and Compliance Review can independently place a workflow on **hold**, and the deterministic state machine enforces that hold. Neither can independently **authorize publication** or **override an Owner decision** — their power is block/hold, not approve.
-3. **Audit and redaction happen at the correct boundaries.** Record the authorization decision **before** executing an action; sanitize sensitive data **before** persistence or external transmission; record the execution result **afterward**. Order matters for the audit trail to be trustworthy.
+1. **Permissions are enforced by deterministic server-side controls, not by the prompts.** Agent prompts *describe* permitted behavior only; actual permissions are enforced by deterministic **server-side** authorization controls. A system prompt can neither grant nor protect a permission — prompts are data, not authority.
+2. **Independent review blocks are enforceable, and the Orchestrator cannot override them.** Quality & Risk and Compliance Review can independently place applicable workflows on **hold**; the deterministic state machine enforces that hold, and the **Orchestrator cannot override it**. Neither reviewer can independently **authorize publication** or **override an Owner decision** — their power is block/hold, not approve.
+3. **Audit and redaction happen at the correct sequence boundaries.** Redact sensitive information **before** persistence or external transmission; record the authorization decision **before** tool execution; record the execution result **afterward**. Ordering matters for a trustworthy audit trail.
 
 ### Identity requirements until M6 authentication exists
 
