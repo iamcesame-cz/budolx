@@ -133,7 +133,7 @@ class AuditService:
         limit: int = 100,
         offset: int = 0,
     ) -> List[AuditTrail]:
-        query = select(AuditTrail).order_by(desc(AuditTrail.timestamp))
+        query = select(AuditTrail).order_by(AuditTrail.timestamp.asc())
         if actor:
             query = query.where(AuditTrail.actor == actor)
         if action:

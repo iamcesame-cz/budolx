@@ -7,6 +7,8 @@ class Settings(BaseSettings):
     app_env: str = Field(default="development", validation_alias="APP_ENV")
     app_debug: bool = Field(default=False, validation_alias="APP_DEBUG")
     database_url: str = Field(default="sqlite:///./budolx.db", validation_alias="DATABASE_URL")
+    # Staging flag: synthetic data mode, no external actions (blueprint §2.2)
+    app_staging: bool = Field(default=False, validation_alias="APP_STAGING")
     model_provider: str = Field(default="openrouter", validation_alias="MODEL_PROVIDER")
     model_default: str = Field(default="nvidia/nemotron-3.5-lightning:free", validation_alias="MODEL_DEFAULT")
     openrouter_api_key: str = Field(default="", validation_alias="OPENROUTER_API_KEY")

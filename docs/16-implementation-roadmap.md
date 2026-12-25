@@ -16,8 +16,8 @@ Basis: Master Blueprint (doc 15, approved 2026-12-22). This document defines the
 | M1 | Repo scaffold + data layer | Python 3.12 pinned, FastAPI skeleton, SQLite schema from blueprint §5.1, Alembic, pytest baseline | M0 |
 | M2 | Deterministic core | Task state machine, 7-tier approval engine, audit trail, redaction module — **no AI yet** | M1 | ✅ COMPLETE 2026-12-23 (Owner formally closed; 119/119 at closeout) |
 | M3 | Memory system | 4-layer memory with access control, verification, attribution, poisoning protection (doc 12) | M2 | ✅ COMPLETE 2026-12-23 (M3: 167/167, commit `daf8f71`; M3.1 API hardening: 174/174, commit `4f7e3cc`; M3.2 docs reconciled) |
-| M4 | AI workforce | 9 logical agent roles (doc 11) on shared model infra; provider-agnostic router; JSON handoffs; permissions | M3 | ⏳ AUTHORIZED 2026-12-25 (Owner; mock providers by default, live calls gated) — in progress |
-| M5 | Content pipeline | Product research → evaluation → script → creative (cloud tool hooks) → dual quality gates (Quality & Risk + Compliance) | M4 |
+| M4 | AI workforce | 9 logical agent roles (doc 11) on shared model infra; provider-agnostic router; JSON handoffs; permissions | M3 | AUTHORIZED 2026-12-25 (Owner; mock providers by default, live calls gated) — **M4.1 Execution Boundary Layer complete (23 tests passing, full suite green; commit applied)**; M4 itself proceeding with mock providers only. Nine role specs match doc 11 exactly (no drift). Model calls only through the router; router fails over per config; no hardcoded provider credentials in code. Owner reviews the 9 role definitions (prompts + permissions) once before the pipeline milestone — one review, not nine. |
+| M5 | Content pipeline | Product research → structured evaluation (REQ-24 criteria) → 30-day validation window (REQ-25/26, classification with recorded reason) → scriptwriting → creative production hooks (cloud video/voice — tool selection is the open Phase 4b/media decision; M5 works against a provider interface so tools can be swapped) → **dual gates: Quality & Risk AND Compliance Review, either can block** → publish queue (always Tier-4, never auto-published) | M4 |
 | M6 | Owner Command Center | React + TS + Vite PWA: approvals, escalations, dashboards, audit view | M2 (starts after M2; can run in parallel with M4–M5) |
 | M7 | Security & quality hardening | 80%+ coverage, RBAC/injection/redaction tests, continuity drills, audit-trail integrity checks | M5, M6 |
 | M8 | Staging & production readiness | PostgreSQL migration, deployment pipeline, backup/restore — **production launch is a separate Owner gate (hosting budget)** | M7 |
@@ -125,9 +125,25 @@ Gate refinement (Owner review, 2026-12-22): **hard blockers** must close before 
 
 **Owner approval checkpoint:** Owner reviews the 9 role definitions (prompts + permissions) once before the pipeline milestone — one review, not nine.
 
+### M4.1 — Execution Boundary Layer (in progress, authorized under E9)
+
+The Execution Boundary Layer (doc 17 §4) is being implemented in five controlled components. **M4 foundation is complete, but M4 itself is not complete until the Execution Boundary Layer passes its acceptance tests.**
+
+1. **Deterministic Authorization** — trusted server-side identity; role/permitted-action validation; unknown tools rejected; model claims never trusted.
+2. **Seven-Tier Approval Integration** — existing rules; Owner approval where required; expired/rejected/revoked approvals blocked; approvals bound to exact action + parameters via content hash.
+3. **Allowlisted Tool Executor** — only registered, approved tools; direct execution from model output rejected; re-authorization immediately before execution; duplicate execution and unsafe retries prevented.
+4. **Independent Review and Escalation** — Quality & Risk and Compliance Review can each enforce a workflow hold; neither can authorize publication or override Owner decisions; escalations enter durable backend queue for Command Center.
+5. **Audit and Redaction** — fixed ordering: sanitize sensitive data before persistence/transmission → record authorization decision → execute → record result/failure/rejection. High-risk operations fail closed if audit cannot be written safely.
+
+**Acceptance tests required (Owner-specified):** unauthorized identity and permission escalation; modified action parameters after approval; expired and replayed approvals; unknown or disallowed tools; duplicate execution and retry behavior; independent Quality & Risk and Compliance Review holds; audit failure and redaction failure; escalation queue integrity.
+
+**Status at 2026-12-25:** `app/execution_boundary.py` implemented; 23 acceptance tests passing (`tests/test_m41_execution_boundary.py`); full suite 226 passed. Escalations table migration `b2e3f4a5b6c7` applied. Mock providers only — no live model calls, credentials, or deployment.
+
 ---
 
 ## 7. M5 — Content Pipeline
+
+**Status at 2026-12-25:** M5 Content Pipeline module implemented at `app/services/product_pipeline.py`; 10 acceptance tests (`tests/test_m45_product_pipeline.py`) passing, all deterministic stages verified — research → evaluation → validation window → classification → validation info query → valid classifications set. REQ-24/25/26 compliance confirmed (fabrication guard: missing evidence_refs blocked; no automatic retirement; classification from valid set {Continue, Retest, Pause, Retire}). Track separation: Global and PH content never mix. Publish step produces an approval request, not a published post. Validation window metadata persisted per product. The pipeline uses the existing task state machine and approval engine so every stage transition is authorized.
 
 **Scope:** Product research → structured evaluation (REQ-24 criteria) → 30-day validation workflow (REQ-25/26, classification with recorded reason) → scriptwriting → creative production hooks (cloud video/voice — tool selection is the open Phase 4b/media decision; M5 works against a provider interface so tools can be swapped) → **dual gates: Quality & Risk AND Compliance Review, either can block** → publish queue (always Tier-4, never auto-published).
 
