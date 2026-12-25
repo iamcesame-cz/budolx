@@ -1,9 +1,9 @@
 # BUDOLX — M4 Architecture Review Brief
 
-Version: 0.2 (revised after Owner review, 2026-12-25) | Date: 2026-12-25
+Version: 0.3 (final wording after Owner verification, 2026-12-25) | Date: 2026-12-25
 Status: **REVIEW ONLY — no implementation authorized.** This brief prepares the Owner to review and authorize M4 (AI Workforce). Per doc 16 §6, M4 approval is a separate gate from M3; M3.1/M3.2 hardening did not open M4.
 
-**Owner review outcome (2026-12-25): REVISION REQUIRED.** Overall M4 direction accepted; M4 implementation **not authorized**. The nine-agent baseline (doc 11) remains approved. This revision applies the Owner's targeted corrections — Safeguard 4, the execution boundary, the handoff envelope, the Command Center escalation contract, X-Actor dev-only restrictions, credential-gate reconciliation, and cloud/data-egress limits. No M4 authorization is implied by this document.
+**Owner review outcome (2026-12-25): SUBSTANTIVELY ACCEPTABLE — architecture findings addressed, M4 implementation NOT authorized.** The v0.2 corrections (Safeguard 4, execution boundary, handoff envelope, escalation contract, X-Actor restrictions, credential reconciliation, cloud/data-egress limits) were verified and accepted, and the three final precision notes below are incorporated into this wording. Doc 11's nine-agent architecture remains separately approved. **M4 is not authorized by passing the architecture review; a separate explicit Owner go-ahead on the M4 implementation scope (nine role definitions, router, handoff protocol, safeguards) is required.**
 
 ## 1. Why this review now
 
@@ -66,6 +66,14 @@ Agent/Model Request (untrusted model output)
 ```
 
 **The router must never directly execute tools or actions.** A model's request to perform an action is **not** permission to perform that action. Every proposed tool call or business action passes deterministic permission checks **and** the Approval Engine before execution (Safeguard 4).
+
+### Enforcement precision notes (Owner verification, 2026-12-25)
+
+Three refinements that pin down where enforcement actually happens:
+
+1. **Permissions are enforced outside the prompts.** Role definitions may *describe* permissions, but the deterministic authorization layer is what *enforces* them. A system prompt can grant or protect no permission; prompts are data, not authority.
+2. **Independent review has enforceable blocking semantics.** Quality & Risk and Compliance Review can independently place a workflow on **hold**, and the deterministic state machine enforces that hold. Neither can independently **authorize publication** or **override an Owner decision** — their power is block/hold, not approve.
+3. **Audit and redaction happen at the correct boundaries.** Record the authorization decision **before** executing an action; sanitize sensitive data **before** persistence or external transmission; record the execution result **afterward**. Order matters for the audit trail to be trustworthy.
 
 ### Identity requirements until M6 authentication exists
 
